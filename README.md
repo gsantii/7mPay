@@ -131,4 +131,5 @@ O workflow `.github/workflows/ci.yml` compila a API e constrói a imagem Docker 
 
 ## Autores
 
-[Nome(s) dos integrantes] – Análise e Desenvolvimento de Sistemas, UNIP
+Gustavo dos Santos Silva – Análise e Desenvolvimento de Sistemas, UNIP
+Gabriel Silvio André Marques – Análise e Desenvolvimento de Sistemas, UNIP
