@@ -1,0 +1,22 @@
+# Sobe o banco (SQL Server) e a API com um único comando:  docker compose up --build
+# Depois abra http://localhost:8080/swagger
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Troque-Esta-Senha-2026!"
+    ports:
+      - "1433:1433"
+
+  api:
+    build: .
+    depends_on:
+      - db
+    restart: on-failure            # a API tenta de novo enquanto o SQL Server ainda está iniciando
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development      # só para a demonstração (cria dados de teste)
+      ConnectionStrings__Padrao: "Server=db;Database=SevenMPay;User Id=sa;Password=Troque-Esta-Senha-2026!;TrustServerCertificate=True"
+      Jwt__Chave: "chave-so-para-demonstracao-com-mais-de-32-caracteres"
+    ports:
+      - "8080:8080"
